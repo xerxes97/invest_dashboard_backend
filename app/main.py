@@ -7,10 +7,6 @@ from app.models import User
 from app.controllers.user import user_router
 from app.controllers.auth import auth_router
 
-# TODO: remove this line
-# SQLModel.metadata.drop_all(engine)
-# SQLModel.metadata.create_all(engine)
-
 app = FastAPI()
 
 class Movie(BaseModel):

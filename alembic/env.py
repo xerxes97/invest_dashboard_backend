@@ -6,19 +6,17 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 from sqlmodel import SQLModel
 from app.models import User
-
-from dotenv import load_dotenv
+from app.core.config import settings
 
 from alembic import context
 
 sys.path.append(os.getcwd())
-load_dotenv()
 
-user: str = os.getenv('USER') or 'default_user'
-password: str = os.getenv('PASSWORD') or 'default_password'
-server: str = os.getenv('SERVER') or 'localhost'
-port: str = os.getenv('PORT') or '5432'
-db: str = os.getenv('DB') or 'default_db'
+user: str = settings.USER
+password: str = settings.PASSWORD
+server: str = settings.SERVER
+port: str = settings.PORT
+db: str = settings.DB
 
 DATABASE_URL = f"postgresql://{user}:{password}@{server}:{port}/{db}"
 print("DATABASE_URL:", DATABASE_URL)
