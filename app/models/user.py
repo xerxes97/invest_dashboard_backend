@@ -58,7 +58,7 @@ class User(UserBase, table=True):
 
 class UserCreate(UserBase):
     password: str = Field(min_length=8)
-    password_confirm: str
+    password_confirm: str = Field(min_length=8)
 
     @model_validator(mode='after')
     def check_passwords_match(self):

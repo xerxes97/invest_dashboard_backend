@@ -1,14 +1,11 @@
-import os
 from sqlmodel import create_engine
-from dotenv import load_dotenv
+from app.core.config import settings
 
-load_dotenv()
-
-user: str = os.getenv('USER') or 'default_user'
-password: str = os.getenv('PASSWORD') or 'default_password'
-server: str = os.getenv('SERVER') or 'localhost'
-port: str = os.getenv('PORT') or '5432'
-db: str = os.getenv('DB') or 'default_db'
+user: str = settings.USER
+password: str = settings.PASSWORD
+server: str = settings.SERVER
+port: str = settings.PORT
+db: str = settings.DB
 
 print(f"postgresql://{user}:{password}@{server}:{port}/{db}")
 
