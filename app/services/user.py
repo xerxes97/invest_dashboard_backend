@@ -2,7 +2,7 @@ from app.config.db_session import SessionDep
 from app.models import User
 from sqlmodel import select
 from app.config.db_session import SessionDep
-from app.models.user import UserCreate
+from app.dtos.user import UserCreate
 from app.utils.security import _hash_password
 
 def get_all_users(db: SessionDep) -> list[User]:

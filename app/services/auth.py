@@ -1,7 +1,8 @@
 from fastapi import HTTPException
 from app.config.db_session import SessionDep
-from app.models.user import User, UserCreate
-from app.models.auth import LoggedInUser, Login
+from app.dtos.user import UserCreate
+from app.dtos.auth import LoggedInUser, Login
+from app.models.user import User
 from app.services.user import get_user_by_email, create_user
 from app.utils.security import _verify_password
 from app.utils.jwt import create_access_token
@@ -29,5 +30,6 @@ def login_user(db: SessionDep, user_login: Login) -> LoggedInUser:
     return LoggedInUser(access_token=token, user=user)
 
 def logout_user(db: SessionDep):
-    pass
+    print("User logged out")
+    #TODO: Implement session logic here
         
