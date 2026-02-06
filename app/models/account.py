@@ -11,7 +11,7 @@ class AccountType(str, Enum):
 class Account(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     name: str = Field(sa_column=Column(String(100), nullable=False))
-    type: AccountType = Field(sa_column=Column(SAEnum(AccountType, name="account_type"), nullable=False))
+    type: AccountType = Field(sa_column=Column(SAEnum(AccountType, name="account_type", create_type=True), nullable=False))
     owner_id: int = Field(sa_column=Column(Integer, ForeignKey("user.id"), nullable=False))
     currency: str = Field(sa_column=Column(String(3), nullable=False))
     created_at: datetime = Field(sa_column=Column(DateTime(timezone=True), nullable=False))

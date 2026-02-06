@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     SERVER: str
     PORT: str
     DB: str
-    SECRET_KEY: str
+    JWT_SECRET_KEY: str
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
