@@ -18,7 +18,6 @@ def get_user_ghost_user_by_alias(db: SessionDep, name: str):
     return result
 
 def get_user_ghost_users(db: SessionDep, user: JWTToken):
-    print("get_***", user)
     statement = select(GhostUser).where(GhostUser.user_id == user["id"])
     results = db.execute(statement).scalars().all()
     return results

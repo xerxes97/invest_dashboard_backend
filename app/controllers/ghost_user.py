@@ -7,7 +7,7 @@ from app.dtos.ghost_user import GhostUserBase
 ghost_user_router = APIRouter(prefix="/ghost_user", tags=["ghost_user"])
 
 @ghost_user_router.get("/all")
-async def get_ghost_users(db: SessionDep, current_user = Depends(get_current_user)):
+async def get_ghost_users(db: SessionDep, current_user = Depends(get_current_user)) -> list[GhostUserBase]:
     return get_user_ghost_users(db, current_user)
 
 @ghost_user_router.get("/{id}")

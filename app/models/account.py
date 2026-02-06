@@ -1,7 +1,7 @@
 from datetime import datetime
 from enum import Enum
-from typing import Optional
-from sqlmodel import Field, SQLModel
+from typing import Optional, List
+from sqlmodel import Field, SQLModel, Relationship
 from sqlalchemy import Column, String, Integer, ForeignKey, DateTime, Enum as SAEnum
 
 class AccountType(str, Enum):
@@ -17,3 +17,6 @@ class Account(SQLModel, table=True):
     created_at: datetime = Field(sa_column=Column(DateTime(timezone=True), nullable=False))
     updated_at: datetime = Field(sa_column=Column(DateTime(timezone=True), nullable=False))
     deleted_at: Optional[datetime] = Field(sa_column=Column(DateTime(timezone=True), nullable=True))
+    
+    # Relationships
+    expenses: List["Expense"] = Relationship(back_populates="account")

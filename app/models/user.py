@@ -1,6 +1,6 @@
 from datetime import datetime
-from typing import Optional
-from sqlmodel import SQLModel, Field
+from typing import Optional, List
+from sqlmodel import SQLModel, Field, Relationship
 from sqlalchemy import Column, String, Boolean, DateTime
 from sqlalchemy.sql import func
 
@@ -53,3 +53,7 @@ class User(UserBase, table=True):
         default=None,
         sa_column=Column(DateTime(timezone=True), nullable=True)
     )
+    
+    # Relationships
+    categories: List["Category"] = Relationship(back_populates="user")
+    created_expenses: List["Expense"] = Relationship(back_populates="created_by")
