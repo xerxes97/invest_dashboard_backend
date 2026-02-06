@@ -3,9 +3,10 @@ from fastapi import FastAPI, Body, Path
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from app.config.db import engine
-from app.models import User, Account, AccountUser
+from app.models import User, Account, AccountUser, GhostUser
 from app.controllers.user import user_router
 from app.controllers.auth import auth_router
+from app.controllers.ghost_user import ghost_user_router
 
 app = FastAPI()
 
@@ -18,6 +19,7 @@ class Movie(BaseModel):
 
 app.include_router(user_router)
 app.include_router(auth_router)
+app.include_router(ghost_user_router)
 
 @app.get("/")
 async def read_root():
